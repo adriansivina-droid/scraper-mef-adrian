@@ -1,0 +1,38 @@
+# Una sola vez: trae a la Release «hidrocarburos-datos» de este repositorio los archivos más recientes de la Release del
+# mismo nombre en Fritz2679/scraper-mef (pública), antes de que se borre allí. Corre solo al fusionarse este archivo;
+# también a mano: Actions → «Hidrocarburos · traer la Release» → Run workflow. Si algún archivo no existe allá, no
+# toca el de aquí.
+name: Hidrocarburos · traer la Release
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/hidrocarburos_traer.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: hidrocarburos-actualizar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copiar los archivos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/rel" && cd "$RUNNER_TEMP/rel"
+          base=https://github.com/Fritz2679/scraper-mef/releases/download/hidrocarburos-datos
+          for a in almacen.sqlite hidro_canon.csv hidro_lotes.csv hidro_lotes_mapa.json hidro_lotes_operador.csv \
+                   hidro_lotes_ruc.csv hidro_produccion.csv LEEME.txt PP_mapa_lotes_plus.html; do
+            curl -sfL -o "$a" "$base/$a" && echo "traído: $a ($(stat -c%s "$a") bytes)" || { echo "::warning::no está allá: $a"; rm -f "$a"; }
+          done
+          [ -f almacen.sqlite ] || { echo "::error::No se pudo traer almacen.sqlite: no se toca nada."; exit 1; }
+          gh release upload hidrocarburos-datos ./* --clobber -R "$REPO"
+          { echo "Archivos traídos de Fritz2679/scraper-mef:"; ls -la; echo; cat LEEME.txt 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
