@@ -11,8 +11,6 @@ name: Hidrología · actualización
 on:
   release:
     types: [edited]
-  schedule:
-    - cron: "20 12-23/2 * * *"      # 7:20 a 18:20 en Lima
   workflow_dispatch:
 
 concurrency:

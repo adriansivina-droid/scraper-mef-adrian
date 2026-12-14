@@ -166,7 +166,7 @@ def main():
 
     lineas += ["", "Fuente: PERUPETRO (producción fiscalizada mensual y diaria; canon y sobrecanon).",
                "Enlace fijo de cada archivo:",
-               "https://github.com/adriansivina-droid/scraper-mef/releases/download/hidrocarburos-datos/<archivo>"]
+               "https://github.com/adriansivina-droid/scraper-mef-adrian/releases/download/hidrocarburos-datos/<archivo>"]
     (salida / "LEEME.txt").write_text("\n".join(lineas) + "\n", encoding="utf-8-sig")
     print("\n".join(lineas))
 

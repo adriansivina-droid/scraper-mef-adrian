@@ -16,8 +16,6 @@ name: Fiscal · datos abiertos (Scraper 2.0)
 run-name: "Scraper 2.0 · ${{ inputs.anios || 'año en curso y anterior' }} · ${{ (github.event_name == 'schedule' || inputs.cargar) && 'CARGA' || 'comparación' }}"
 
 on:
-  schedule:
-    - cron: "40 11 3,4 * *"          # días 3 y 4, 11:40 UTC = 06:40 en Lima
   workflow_dispatch:
     inputs:
       anios:

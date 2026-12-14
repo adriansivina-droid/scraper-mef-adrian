@@ -10,8 +10,6 @@
 name: Almacén · limpiar
 
 on:
-  schedule:
-    - cron: "17 14 1 * *"          # 14:17 UTC = 09:17 en Lima, día 1 de cada mes
   workflow_dispatch:
     inputs:
       aplicar:

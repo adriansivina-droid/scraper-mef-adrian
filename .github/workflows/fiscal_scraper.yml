@@ -11,8 +11,6 @@ name: Fiscal · scraper del MEF
 run-name: "Scraper del MEF · ${{ github.event_name == 'schedule' && 'último mes cerrado' || inputs.desde || 'año en curso' }}${{ inputs.hasta && format(' a {0}', inputs.hasta) || '' }}${{ inputs.superficial && ' · solo función y genérica' || '' }}${{ (inputs.niveles || inputs.bloques || inputs.regiones) && format(' · corrección {0} {1} {2}', inputs.niveles, inputs.bloques, inputs.regiones) || '' }}${{ inputs.prueba && ' · PRUEBA' || '' }}"
 
 on:
-  schedule:
-    - cron: "0 11 2 * *"           # 11:00 UTC = 06:00 en Lima
   workflow_dispatch:
     inputs:
       desde:

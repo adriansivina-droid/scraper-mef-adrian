@@ -20,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
-PRODUCCION = "https://github.com/adriansivina-droid/scraper-mef/releases/download/hidrocarburos-datos/hidro_produccion.csv"
+PRODUCCION = "https://github.com/adriansivina-droid/scraper-mef-adrian/releases/download/hidrocarburos-datos/hidro_produccion.csv"
 
 
 def configuracion():

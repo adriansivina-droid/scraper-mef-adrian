@@ -7,9 +7,6 @@
 name: Fiscal · respaldo
 
 on:
-  schedule:
-    - cron: "5 13-23/2 2 * *"      # día 2: 08:05, 10:05, …, 18:05 en Lima (13:05 a 23:05 UTC)
-    - cron: "17 11 3 * *"          # día 3: 11:17 UTC = 06:17 en Lima (minutos no redondos: menos cola en GitHub)
   workflow_dispatch:
 
 permissions:

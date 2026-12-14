@@ -1,7 +1,7 @@
 # Actualización automática del Proyecto Petróleo (HIDROCARBUROS/): corre los notebooks sin Colab y guarda todo en la
 # Release «hidrocarburos-datos» del repositorio: el almacén de los notebooks (almacen.sqlite, con DATA y CONTROL) y los
 # CSV que lee Power BI (hidro_produccion.csv, hidro_canon.csv, …), con enlace fijo:
-#   https://github.com/adriansivina-droid/scraper-mef/releases/download/hidrocarburos-datos/<archivo>
+#   https://github.com/adriansivina-droid/scraper-mef-adrian/releases/download/hidrocarburos-datos/<archivo>
 # Ya no usa Neon. Antes, una sola vez: «Hidrocarburos · pasar a GitHub» (copia lo que había en Neon).
 #   · diario (07:00 hora de Lima): producción de PERUPETRO (incluye la diaria, canon y regalías) → mapas
 #   · mensual (el día 5): además, el canon municipal del MEF del año anterior y el actual

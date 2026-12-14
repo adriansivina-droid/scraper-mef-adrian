@@ -14,7 +14,7 @@ Analizar la **producción petrolera de Loreto**: qué lote produce o ha producid
 **Notebook:** `HIDROCARBUROS/PP_Produccion_Lotes.ipynb`
 
 Abrir en Colab:
-https://colab.research.google.com/github/adriansivina-droid/scraper-mef/blob/main/HIDROCARBUROS/PP_Produccion_Lotes.ipynb
+https://colab.research.google.com/github/adriansivina-droid/scraper-mef-adrian/blob/main/HIDROCARBUROS/PP_Produccion_Lotes.ipynb
 
 ## 2. Carpetas de Google Drive
 

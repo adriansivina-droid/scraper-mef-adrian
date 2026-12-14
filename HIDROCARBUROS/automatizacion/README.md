@@ -12,7 +12,7 @@ Los notebooks corren con sus **valores por defecto**, como «Ejecutar todo» en 
 
 ## Archivos para Power BI (enlace fijo)
 
-`https://github.com/adriansivina-droid/scraper-mef/releases/download/hidrocarburos-datos/<archivo>`
+`https://github.com/adriansivina-droid/scraper-mef-adrian/releases/download/hidrocarburos-datos/<archivo>`
 
 | Archivo | Qué trae |
 |---|---|
