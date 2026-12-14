@@ -1,7 +1,7 @@
 # Mapa de lotes de PERUPETRO · Contexto técnico
 
 Notebook: `HIDROCARBUROS/PP_Mapa_Lotes.ipynb`
-Abrir en Colab: https://colab.research.google.com/github/adriansivina-droid/scraper-mef/blob/main/HIDROCARBUROS/PP_Mapa_Lotes.ipynb
+Abrir en Colab: https://colab.research.google.com/github/adriansivina-droid/scraper-mef-adrian/blob/main/HIDROCARBUROS/PP_Mapa_Lotes.ipynb
 Última actualización: **11/10/2026**.
 
 ## Para qué sirve
@@ -311,7 +311,7 @@ Correcciones:
 ## Mapa con plugins: `PP_Mapa_Lotes_Plus.ipynb` (13/10/2026)
 
 Notebook aparte, a pedido del usuario. Tiene los mismos bloques 1–4 que `PP_Mapa_Lotes.ipynb` y un **Bloque 5** que agrega plugins al mapa `m` y lo guarda como `DATA/MAPA/PP_mapa_lotes_plus.html`. El Bloque 4 sigue guardando el mapa base `PP_mapa_lotes.html`.
-Colab: https://colab.research.google.com/github/adriansivina-droid/scraper-mef/blob/main/HIDROCARBUROS/PP_Mapa_Lotes_Plus.ipynb
+Colab: https://colab.research.google.com/github/adriansivina-droid/scraper-mef-adrian/blob/main/HIDROCARBUROS/PP_Mapa_Lotes_Plus.ipynb
 
 | Plugin | Detalle |
 |---|---|

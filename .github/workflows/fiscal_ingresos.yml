@@ -6,8 +6,6 @@
 name: Fiscal · ingresos del MEF
 
 on:
-  schedule:
-    - cron: "0 14 2 * *"
   workflow_dispatch:
     inputs:
       anios:

@@ -29,11 +29,11 @@ El plan es combinar varias fuentes que se unen por **lote**, **operador** y **a�
 
 | Qué | Dónde |
 |---|---|
-| Repositorio | `adriansivina-droid/scraper-mef` (público), carpeta `HIDROCARBUROS/` |
+| Repositorio | `adriansivina-droid/scraper-mef-adrian` (privado), carpeta `HIDROCARBUROS/` |
 | Notebook de producción | `HIDROCARBUROS/PP_Produccion_Lotes.ipynb` |
-| Notebook del mapa de lotes | `HIDROCARBUROS/PP_Mapa_Lotes.ipynb` → [Colab](https://colab.research.google.com/github/adriansivina-droid/scraper-mef/blob/main/HIDROCARBUROS/PP_Mapa_Lotes.ipynb) · detalle en `HIDROCARBUROS/mapa_lotes.md` |
-| Mapa con plugins (fondos CARTO, nombres, buscador, pantalla completa, minimapa, medición, línea de tiempo animada) | `HIDROCARBUROS/PP_Mapa_Lotes_Plus.ipynb` → [Colab](https://colab.research.google.com/github/adriansivina-droid/scraper-mef/blob/main/HIDROCARBUROS/PP_Mapa_Lotes_Plus.ipynb) · `DATA/MAPA/PP_mapa_lotes_plus.html` |
-| Abrir en Colab | https://colab.research.google.com/github/adriansivina-droid/scraper-mef/blob/main/HIDROCARBUROS/PP_Produccion_Lotes.ipynb |
+| Notebook del mapa de lotes | `HIDROCARBUROS/PP_Mapa_Lotes.ipynb` → [Colab](https://colab.research.google.com/github/adriansivina-droid/scraper-mef-adrian/blob/main/HIDROCARBUROS/PP_Mapa_Lotes.ipynb) · detalle en `HIDROCARBUROS/mapa_lotes.md` |
+| Mapa con plugins (fondos CARTO, nombres, buscador, pantalla completa, minimapa, medición, línea de tiempo animada) | `HIDROCARBUROS/PP_Mapa_Lotes_Plus.ipynb` → [Colab](https://colab.research.google.com/github/adriansivina-droid/scraper-mef-adrian/blob/main/HIDROCARBUROS/PP_Mapa_Lotes_Plus.ipynb) · `DATA/MAPA/PP_mapa_lotes_plus.html` |
+| Abrir en Colab | https://colab.research.google.com/github/adriansivina-droid/scraper-mef-adrian/blob/main/HIDROCARBUROS/PP_Produccion_Lotes.ipynb |
 | Producción **diaria** (líquidos y gas, por lote) | Sección 8 del Bloque 3 del notebook de producción (casilla «Producción diaria») → `DATA/PP_produccion_diaria.csv` |
 | Gas natural fiscalizado por lote y mes (1994–hoy) | `DATA/PP_produccion_gas_lote_mes_<ini>-<fin>.csv` (notebook de producción) |
 | Pozos perforados por lote (1995–hoy), regalías por lote (2001–hoy), canon por departamento (1993–hoy), precio de canasta por lote y mes (2001–hoy) y valor de la producción | `DATA/PP_pozos_perforados_lote_anio.csv`, `PP_regalias_lote_anio.csv`, `PP_canon_departamento_anio.csv`, `PP_precio_canasta_lote_mes.csv`, `PP_valor_produccion_lote_mes.csv` (notebook de producción, sección 6.1; detalle en `perupetro_produccion.md`) |
@@ -48,7 +48,7 @@ El plan es combinar varias fuentes que se unen por **lote**, **operador** y **a�
 | Drive · DATA | `1dOOcsVyw915yKg6BzSdICVfCpYTiyeaq` (CSV de producción + subcarpeta `PDF` con todos los PDF descargados) |
 | Drive · CONTROL | `1TKjS2Wjpnf26oladjhqstmN5c9Irq-Aj` (control por año y `PP_CATALOGO_PDF.csv`) |
 | Geoportal PERUPETRO (mapas oficiales, WFS) | https://geoportal.perupetro.com.pe — servicio `https://geoportal.perupetro.com.pe/geoserver/wfs` (capa de lotes `cartografia_pp:lote_contrato`) |
-| Canon por municipalidad y nivel de gobierno (MEF, 2003–hoy) | `HIDROCARBUROS/PP_MEF_Canon_Municipal.ipynb` → [Colab](https://colab.research.google.com/github/adriansivina-droid/scraper-mef/blob/main/HIDROCARBUROS/PP_MEF_Canon_Municipal.ipynb) · código en `HIDROCARBUROS/mef/` (sección 10) |
+| Canon por municipalidad y nivel de gobierno (MEF, 2003–hoy) | `HIDROCARBUROS/PP_MEF_Canon_Municipal.ipynb` → [Colab](https://colab.research.google.com/github/adriansivina-droid/scraper-mef-adrian/blob/main/HIDROCARBUROS/PP_MEF_Canon_Municipal.ipynb) · código en `HIDROCARBUROS/mef/` (sección 10) |
 | Actualización automática diaria | `.github/workflows/hidrocarburos_actualizar.yml` · `HIDROCARBUROS/automatizacion/` (sección 11) |
 | Fuente de los PDF | perupetro.com.pe → Estadísticas → **Estadística Petrolera**: anuales 1994–2025 y mensuales del año en curso. La URL completa está en el Bloque 3 (`PAGINA_EST`) |
 
@@ -193,7 +193,7 @@ Para la región, la **zona Selva Norte = Loreto**. Infotrade asigna la región p
 
 Pegar algo como:
 
-> Continúa el **Proyecto Petróleo** del repositorio `adriansivina-droid/scraper-mef`. Lee `HIDROCARBUROS/proyecto_petroleo.md` (sobre todo las secciones 10 y 11), `HIDROCARBUROS/mapa_lotes.md` y `HIDROCARBUROS/perupetro_produccion.md`. Trabaja en la rama `claude/scraper-gobiernos-regionales-kk6ecm`, haz PR y merge a `main`. Las secciones 9 (canon PERUPETRO), 10 (canon MEF) y 11 (actualización automática) están terminadas; siguientes tareas posibles en la sección 6 (versión mensual del MEF, cruce con Infotrade, Banco de Datos, yacimientos) o las que pida el usuario. Te subo los PDF o Excel que necesites (si no se pueden adjuntar, los subo a GitHub en una rama aparte).
+> Continúa el **Proyecto Petróleo** del repositorio `adriansivina-droid/scraper-mef-adrian`. Lee `HIDROCARBUROS/proyecto_petroleo.md` (sobre todo las secciones 10 y 11), `HIDROCARBUROS/mapa_lotes.md` y `HIDROCARBUROS/perupetro_produccion.md`. Trabaja en la rama `claude/scraper-gobiernos-regionales-kk6ecm`, haz PR y merge a `main`. Las secciones 9 (canon PERUPETRO), 10 (canon MEF) y 11 (actualización automática) están terminadas; siguientes tareas posibles en la sección 6 (versión mensual del MEF, cruce con Infotrade, Banco de Datos, yacimientos) o las que pida el usuario. Te subo los PDF o Excel que necesites (si no se pueden adjuntar, los subo a GitHub en una rama aparte).
 
 Otros proyectos del mismo repositorio:
 - `FISCAL/`: scrapers MEF Consulta Amigable (ver `FISCAL/CONTEXTO_PROYECTO.md`).

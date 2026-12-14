@@ -7,8 +7,6 @@ name: Empleo · scraper del MTPE
 run-name: "Scraper de empleo · ${{ inputs.regiones || 'TODAS' }}${{ inputs.sectores && ' · sectores' || '' }}${{ inputs.desde && format(' · desde {0}', inputs.desde) || '' }}"
 
 on:
-  schedule:
-    - cron: "30 12 2,21 * *"       # 12:30 UTC = 07:30 en Lima
   workflow_dispatch:
     inputs:
       regiones:

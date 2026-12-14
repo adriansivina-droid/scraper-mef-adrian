@@ -6,8 +6,6 @@
 name: Costos · vigilar
 
 on:
-  schedule:
-    - cron: "13 13 * * 1"          # 13:13 UTC = 08:13 en Lima
   workflow_dispatch:
 
 permissions:

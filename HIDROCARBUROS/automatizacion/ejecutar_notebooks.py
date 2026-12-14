@@ -22,6 +22,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)                         # HIDROCARBUROS/
 TRABAJO = os.environ.get("PP_TRABAJO", os.path.join(os.path.expanduser("~"), "pp_trabajo"))
 HOY = date.today()
+# los notebooks leen del propio repositorio lo que en Colab bajan de GitHub (p. ej. las transcripciones de 1994-2000)
+os.environ.setdefault("PP_REPO", os.path.dirname(RAIZ))
 
 # notebook, nombre corto y valores que se fijan (los de «#@param»); el resto, por defecto
 PRODUCCION = ("PP_Produccion_Lotes.ipynb", "Producción, canon y regalías (PERUPETRO)", {})

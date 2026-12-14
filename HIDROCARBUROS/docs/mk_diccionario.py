@@ -63,7 +63,7 @@ h = []
 h += [P("Diccionario de datos", "tit"),
       P("Proyecto Petróleo · Producción de hidrocarburos líquidos por lote (PERUPETRO) y variables geográficas de los lotes", "sub"),
       Spacer(1, 10),
-      P("Repositorio: <font name='DVM'>adriansivina-droid/scraper-mef</font>, carpeta <font name='DVM'>HIDROCARBUROS/</font>. "
+      P("Repositorio: <font name='DVM'>adriansivina-droid/scraper-mef-adrian</font>, carpeta <font name='DVM'>HIDROCARBUROS/</font>. "
         "Este documento describe cada archivo que generan los notebooks, el significado de cada columna, sus unidades, "
         "los códigos que puede tomar y cómo se controló la calidad de los datos."),
       P("1. Qué son estos datos", "h1"),
