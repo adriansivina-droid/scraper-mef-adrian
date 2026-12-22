@@ -19,6 +19,7 @@ Los notebooks corren con sus **valores por defecto**, como «Ejecutar todo» en 
 | `hidro_produccion.csv` | Producción fiscalizada por mes, departamento, lote, operador (y empresa homologada) y producto. Los meses que la estadística mensual aún no publica salen de la producción diaria (columna FUENTE). |
 | `hidro_canon.csv` | Canon y sobrecanon petrolero transferido por mes y departamento (millones de soles). |
 | `hidro_lotes_operador.csv` | Qué lotes operó cada empresa cada año (para cruzar con las exportaciones por empresa). |
+| `hidro_diaria.csv`, `hidro_canon_lote.csv`, `hidro_canon_beneficiarios.csv`, `hidro_canon_municipal.csv`, `hidro_regalias.csv`, `hidro_pozos.csv`, `hidro_contratos.csv`, `hidro_lotes_ficha.csv`, `hidro_mapa.csv`, `hidro_actualizado.csv` | Lo que además lee el tablero de Power BI (`publicar_tablero.py`). Si un archivo llega con menos del 90 % de las filas anteriores, se conserva el anterior y la corrida lo avisa. |
 | `PP_mapa_lotes_plus.html` | El mapa de lotes (se abre con doble clic). |
 | `LEEME.txt` | Fecha de la última actualización y filas de cada archivo. |
 
@@ -45,6 +46,7 @@ Son datos públicos de PERUPETRO y quedan públicos en el repositorio.
   - Cambia `/content/` por una carpeta de trabajo.
 - `requirements.txt`: librerías.
 - `publicar_powerbi.py`: arma los CSV para Power BI desde el almacén.
+- `publicar_tablero.py`: arma los demás CSV del tablero de Power BI. `estatico/hidro_mapa.csv` va con los polígonos guardados dentro del tablero.
 - `pasar_a_github.py`: copia una sola vez el almacén de Neon a la Release.
 - `PP_Credencial_Drive.ipynb` y `migrar_drive.py`: de cuando los notebooks usaban Drive (ya no se usan en GitHub).
 - `../../.github/workflows/hidrocarburos_actualizar.yml`: el horario y los pasos.
