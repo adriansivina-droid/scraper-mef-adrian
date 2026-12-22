@@ -94,6 +94,19 @@ jobs:
           gh release upload hidrocarburos-datos "$RUNNER_TEMP/almacen.sqlite" "$RUNNER_TEMP"/powerbi/* --clobber
           cat "$RUNNER_TEMP/powerbi/LEEME.txt" >> "$GITHUB_STEP_SUMMARY"
 
+      # los demás archivos del tablero: producción diaria, canon por lote y beneficiario, regalías, pozos, contratos, ficha.
+      # Va aparte: si falla, lo anterior ya quedó publicado y los archivos del tablero siguen con la versión de ayer
+      - name: Publicar los archivos del tablero de Power BI
+        if: always() && steps.notebooks.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATABASE_URL: sqlite:///${{ runner.temp }}/almacen.sqlite
+        run: |
+          mkdir -p "$RUNNER_TEMP/tablero_antes"
+          gh release download hidrocarburos-datos -p 'hidro_*.csv' -D "$RUNNER_TEMP/tablero_antes" || true
+          python HIDROCARBUROS/automatizacion/publicar_tablero.py "$RUNNER_TEMP/powerbi" "$RUNNER_TEMP/tablero" "$RUNNER_TEMP/tablero_antes"
+          gh release upload hidrocarburos-datos "$RUNNER_TEMP"/tablero/*.csv --clobber
+
       - name: Guardar los PDF de PERUPETRO
         if: always()
         uses: actions/cache/save@v4
