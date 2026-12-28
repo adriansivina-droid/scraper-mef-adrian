@@ -37,6 +37,7 @@ Son datos públicos de PERUPETRO y quedan públicos en el repositorio.
   - el **resumen** con cada paso y su estado (✅/❌) y los minutos que tomó;
   - el archivo **«Mapa de Hidrocarburos - Perú»**: el mapa Plus en un solo HTML, descargable por 14 días. GitHub lo entrega dentro de un .zip; se descomprime y se abre con doble clic.
 - Si algo falla, GitHub te envía un correo (lo hace por defecto con las ejecuciones fallidas).
+- La corrida también sale en rojo si no encuentra o no puede bajar los reportes diarios de PERUPETRO (el error dice la causa, p. ej. el CAPTCHA). Igual publica en la Release los datos anteriores. No cuenta un mes cerrado que falló pero ya estaba guardado.
 
 ## Archivos
 
