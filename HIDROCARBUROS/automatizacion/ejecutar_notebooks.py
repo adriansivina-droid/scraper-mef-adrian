@@ -96,6 +96,34 @@ def celdas(nb_ruta, fijar):
     return out
 
 
+def falta_diaria(g):
+    """Qué faltó de la producción diaria de PERUPETRO, o "" si está al día. El notebook no se detiene cuando no encuentra o
+    no baja los reportes (sigue con los guardados); sin esto la corrida saldría en verde sin haber actualizado nada.
+    «g» son las variables con que terminó el notebook. No cuenta un mes cerrado que falló pero ya está guardado."""
+    if "chk_diaria" not in g or not g["chk_diaria"].value:
+        return ""
+    enlaces, pagina = g["enlaces_d"], g["pagina_d"]
+    if not enlaces:
+        if not pagina:
+            causa = "no se pudo abrir la página de PERUPETRO"
+        elif re.search(r"captcha|verificaci[oó]n de seguridad", pagina, re.I):
+            causa = "PERUPETRO pidió el código CAPTCHA"
+        else:
+            causa = "la página abrió, pero sin enlaces a los reportes"
+        return f"no se encontró ningún reporte diario ({causa}); se publican los datos anteriores"
+    faltas = [f"sin enlace de {t}" for t in ("LIQUIDOS", "GAS", "GAS M3") if t not in enlaces.values()]
+    for c in g["control_d"]:
+        tipo = enlaces.get(c["ARCHIVO"])                  # los de la página van con su dirección; los guardados, con su nombre
+        if tipo is None:
+            continue
+        am = g["mes_del_enlace"](c["ARCHIVO"])
+        if am and (HOY.year * 12 + HOY.month) - (am[0] * 12 + am[1]) >= 2 \
+                and f"PP_DIARIA_{tipo.replace(' ', '_')}_{am[0]}_{am[1]:02d}.pdf" in g["pdf_diaria_drive"]:
+            continue
+        faltas.append(f"{tipo} {f'{am[1]:02d}/{am[0]}' if am else 'sin mes reconocido'}: {c['ESTADO']}")
+    return "; ".join(faltas)
+
+
 def ejecutar(nb, nombre, fijar):
     ruta = os.path.join(RAIZ, nb)
     t0 = time.time()
@@ -110,7 +138,10 @@ def ejecutar(nb, nombre, fijar):
         for i, s in enumerate(celdas(ruta, fijar), 1):
             print(f"── celda {i} ──", flush=True)
             exec(compile(s, f"{nb}#celda{i}", "exec"), g)
-        estado = "OK"
+        falta = falta_diaria(g) if nb == PRODUCCION[0] else ""
+        estado = f"INCOMPLETO: producción diaria: {falta}" if falta else "OK"
+        if falta:
+            print(f"::error title=Producción diaria de PERUPETRO::{falta}", flush=True)
     except SystemExit as e:                          # los notebooks se detienen con SystemExit y un mensaje
         estado = f"DETENIDO: {e}"
     except BaseException as e:
@@ -149,7 +180,7 @@ def main():
     for nb, nombre, fijar in MODOS[modo]:
         res.append(ejecutar(nb, nombre, fijar))
         if nb == PRODUCCION[0] and not res[-1]["ESTADO"].startswith("OK"):
-            print("⚠️ La producción falló: los mapas se generan igual con los datos que ya hay guardados.")
+            print("⚠️ La producción falló o quedó incompleta: los mapas se generan igual con los datos que ya hay guardados.")
     if almacen is not None:
         res.append(cargar_en_la_pagina(almacen))
     lineas = [f"## Actualización {modo} · {datetime.now():%d/%m/%Y %H:%M}", "", "| Paso | Estado | Minutos |", "|---|---|---|"]
